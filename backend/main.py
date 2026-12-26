@@ -1,15 +1,16 @@
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field, field_validator
 
 from backend.detector import analyze_message
 from backend.job_detector import analyze_job
+from backend.url_detector import analyze_url
 
 
 app = FastAPI(
     title="ScamShield API",
     description="Explainable digital fraud risk analysis",
-    version="0.2.0"
+    version="0.3.0"
 )
 
 
@@ -69,6 +70,25 @@ class JobRequest(BaseModel):
         return value.strip()
 
 
+# URL Scanner request model
+
+class URLRequest(BaseModel):
+
+    url: str = Field(
+        min_length=1,
+        max_length=4096
+    )
+
+    @field_validator("url")
+    @classmethod
+    def validate_url(cls, value):
+
+        if not value.strip():
+            raise ValueError("URL cannot be empty")
+
+        return value.strip()
+
+
 # Home endpoint
 
 @app.get("/")
@@ -76,7 +96,7 @@ def home():
 
     return {
         "application": "ScamShield",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "status": "running",
         "message": "Think before you trust."
     }
@@ -128,5 +148,33 @@ def scan_job(request: JobRequest):
             "warning signs. It does not independently "
             "verify the employer or guarantee that "
             "a job offer is genuine."
+        )
+    }
+
+
+# URL and phishing analysis endpoint
+
+@app.post("/api/analyze/url")
+def scan_url(request: URLRequest):
+
+    try:
+
+        result = analyze_url(request.url)
+
+    except ValueError as error:
+
+        raise HTTPException(
+            status_code=400,
+            detail=str(error)
+        ) from error
+
+    return {
+        "success": True,
+        "analysis": result,
+        "disclaimer": (
+            "This assessment identifies structural URL "
+            "warning signs only. The website has not "
+            "been visited or independently verified. "
+            "A low risk score does not guarantee safety."
         )
     }

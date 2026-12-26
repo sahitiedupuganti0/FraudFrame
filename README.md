@@ -325,3 +325,204 @@ python -m pytest -v
 Future development will focus on broader detection
 coverage, evaluation datasets and additional
 investigation tools.
+
+
+
+---
+
+## Day 5 - URL Scanner and Structural Phishing Analysis
+
+ScamShield now includes a dedicated URL investigation
+workspace that identifies structural warning signs
+without automatically visiting submitted websites.
+
+### Implemented Features
+
+- Rule-based URL risk assessment
+- Explainable risk scoring from 0 to 100
+- Low, Medium and High risk classifications
+- IPv4 and IPv6 hostname detection
+- Unicode and Punycode hostname inspection
+- Potential brand impersonation detection
+- Known URL shortening service detection
+- Embedded user information detection
+- URL intelligence dashboard
+- Input validation and error handling
+- Live React and FastAPI integration
+- Request cancellation and outdated result protection
+- Privacy-conscious successful analysis responses
+
+### URL Detection Rules
+
+| Detection Rule | Weight |
+|---|---:|
+| Unencrypted HTTP connection | 15 |
+| IP-based hostname | 30 |
+| URL shortening service | 20 |
+| Suspicious URL keywords | 15 |
+| Excessive hostname labels | 15 |
+| Punycode hostname | 20 |
+| Unusually long URL | 10 |
+| Embedded user information | 30 |
+| Potential brand impersonation | 30 |
+| Excessive hostname hyphens | 10 |
+| Unusual network port | 10 |
+| Multiple encoded URL characters | 10 |
+
+The combined risk score is capped at 100.
+
+### Risk Classification
+
+| Score | Risk Level |
+|---|---|
+| 0-29 | Low |
+| 30-69 | Medium |
+| 70-100 | High |
+
+Risk scores are heuristic indicators, not calibrated
+probabilities of fraud.
+
+### URL Analysis API
+
+Endpoint:
+
+POST /api/analyze/url
+
+Example request:
+
+```json
+{
+  "url": "http://192.0.2.10/verify-account"
+}
+```
+
+Expected analysis:
+
+- Risk score: 60/100
+- Risk level: Medium
+- Protocol: HTTP
+- Hostname: 192.0.2.10
+- Host type: IP address
+- Website visited: No
+- Verification status: Structural analysis only
+
+Detected evidence:
+
+- Unencrypted HTTP connection: +15
+- IP-based hostname: +30
+- Suspicious URL keywords: +15
+
+### URL Intelligence Dashboard
+
+The dashboard displays:
+
+- Parsed destination hostname
+- Protocol
+- Host type
+- Explicit network port
+- URL length
+- Query parameter presence
+- Fragment presence
+- Embedded user information presence
+- Known URL shortening service status
+- Website visitation status
+- Verification limitations
+
+Submitted URLs are displayed as plain text rather
+than clickable links in the investigation interface.
+
+### Testing Results
+
+| Test Suite | Passed |
+|---|---:|
+| Message detection | 16/16 |
+| Job detection | 12/12 |
+| URL detection | 28/28 |
+| Total automated unit tests | 56/56 |
+| URL Swagger API tests | 5/5 |
+| URL end-to-end manual tests | 8/8 |
+
+Run automated tests from the project root:
+
+```bash
+python -m pytest -v
+```
+
+### Local Development
+
+Start the backend from the project root:
+
+```bash
+python -m uvicorn backend.main:app --reload
+```
+
+Start the frontend from the frontend directory:
+
+```bash
+npm run dev
+```
+
+Windows PowerShell users can use:
+
+```powershell
+npm.cmd run dev
+```
+
+Development addresses:
+
+- Frontend: http://localhost:5173
+- Backend: http://127.0.0.1:8000
+- API documentation: http://127.0.0.1:8000/docs
+
+The Vite development proxy forwards API requests
+to the FastAPI backend on port 8000.
+
+### Privacy and Security
+
+The URL scanner performs local structural analysis.
+
+It does not automatically:
+
+- Visit submitted websites
+- Follow URL redirects
+- Perform DNS lookups
+- Download website content
+- Verify SSL/TLS certificates
+- Submit credentials to external websites
+
+Successful analysis responses omit raw embedded
+credentials and complete query parameter values.
+
+Users should remove sensitive information before
+submitting URLs. API validation errors may contain
+submitted input, and production privacy hardening
+remains necessary.
+
+### Current Limitations
+
+- No live website reputation verification
+- No domain age or ownership verification
+- No redirect destination inspection
+- No independent certificate verification
+- Limited brand and URL shortener lists
+- Limited detection of advanced lookalike domains
+- URL parsing may differ from browser interpretation
+- Rule-based weights are not statistically calibrated
+- False positives and false negatives are possible
+- No real-world phishing benchmark completed
+- Automated HTTP API tests remain pending
+
+A low risk score does not guarantee website safety.
+
+Automated test pass rates must not be interpreted
+as real-world fraud detection accuracy.
+
+### Day 5 Milestone
+
+Three functional investigation modules:
+
+- Message Scam Scanner
+- Job and Internship Scam Scanner
+- URL and Phishing Scanner
+
+Next milestone: Screenshot Scam Scanner with OCR.
