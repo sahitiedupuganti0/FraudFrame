@@ -170,3 +170,63 @@ VIT-AP University
 ---
 
 ScamShield - Think Before You Trust.
+
+
+
+## Day 3 - Live Integration and Detection Engine V2
+
+### Implemented Features
+
+- Live React and FastAPI integration.
+- Reusable frontend API service.
+- Vite development proxy.
+- Dynamic risk assessment for custom messages.
+- Explainable evidence cards.
+- Loading and error handling.
+- Context-based scam detection rules.
+- Family impersonation pattern detection.
+- Expanded OTP and task-based job scam detection.
+- Scam-specific safety recommendations.
+
+### Running the Application Locally
+
+Terminal 1 - Backend (from the project root):
+
+```bash
+python -m uvicorn backend.main:app --reload
+```
+
+Terminal 2 - Frontend (from the project root):
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173 in your browser.
+
+Backend API documentation:
+http://127.0.0.1:8000/docs
+
+### Testing and Validation
+
+| Check | Result |
+|---|---|
+| Backend automated tests | 16 passed |
+| Frontend ESLint | Passed |
+| Frontend production build | Passed |
+| Live API verification | Passed |
+
+### Current Limitations
+
+- Detection currently relies on rule-based heuristics.
+- Risk scores are not verified probabilities of fraud.
+- Unfamiliar wording may cause missed detections.
+- Legitimate messages may trigger false positives.
+- Detection accuracy has not been independently evaluated.
+- Machine learning and semantic analysis are planned improvements.
+- Production API routing and public deployment are not yet configured.
+
+ScamShield is an educational fraud investigation tool
+and does not guarantee that a message is safe or fraudulent.

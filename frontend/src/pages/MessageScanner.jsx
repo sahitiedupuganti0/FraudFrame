@@ -1,75 +1,86 @@
-import { useState } from 'react'
+
+import { useState, useRef, useEffect } from 'react'
 import {
   MessageSquare,
   ScanSearch,
   FileText,
   Trash2,
   ShieldCheck,
+  LoaderCircle,
+  TriangleAlert,
 } from 'lucide-react'
 
 import InvestigationResults from '../components/InvestigationResults'
+import { analyzeMessage } from '../services/api'
 
 const MAX_LENGTH = 5000
 
 const SAMPLE_MESSAGE =
   'Congratulations! You have been selected for an internship. Pay Rs.999 registration fee immediately.'
 
-// Temporary data for UI testing only
-const DEMO_RESULT = {
-  risk_score: 85,
-  risk_level: 'High',
-
-  evidence: [
-    {
-      category: 'payment_request',
-      matched_keywords: ['pay'],
-      weight: 35,
-    },
-    {
-      category: 'urgency',
-      matched_keywords: ['immediately'],
-      weight: 20,
-    },
-    {
-      category: 'upfront_fee',
-      matched_keywords: ['registration fee'],
-      weight: 30,
-    },
-  ],
-
-  recommendation:
-    'Do not pay the registration fee. Verify the employer through its official website before proceeding.',
-
-  disclaimer:
-    'This is illustrative test data. A risk score is not a verified probability of fraud.',
-}
-
 function MessageScanner() {
   const [message, setMessage] = useState('')
-  const [notice, setNotice] = useState('')
   const [result, setResult] = useState(null)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+
+  const requestRef = useRef(null)
+
+  useEffect(() => {
+    return () => {
+      requestRef.current?.abort()
+    }
+  }, [])
 
   function updateMessage(value) {
+    requestRef.current?.abort()
+    requestRef.current = null
+
     setMessage(value)
-    setNotice('')
     setResult(null)
+    setError('')
+    setLoading(false)
   }
 
-  function handleAnalyze(event) {
+  async function handleAnalyze(event) {
     event.preventDefault()
 
-    if (!message.trim()) return
+    if (!message.trim() || loading) return
 
+    requestRef.current?.abort()
+
+    const controller = new AbortController()
+    requestRef.current = controller
+
+    setLoading(true)
+    setError('')
     setResult(null)
 
-    // Only the predefined sample has a demo result
-    if (message.trim() === SAMPLE_MESSAGE) {
-      setResult(DEMO_RESULT)
-      setNotice('')
-    } else {
-      setNotice(
-        'Live analysis is not connected yet. Use Try Sample to preview the results dashboard.'
+    try {
+      const data = await analyzeMessage(
+        message,
+        controller.signal
       )
+
+      if (requestRef.current === controller) {
+        setResult(data)
+      }
+    } catch (err) {
+      if (
+        err.name !== 'AbortError' &&
+        requestRef.current === controller
+      ) {
+        setError(
+          err instanceof TypeError
+            ? 'Unable to connect to the server. Make sure the backend is running.'
+            : err.message || 'Analysis failed. Please try again.'
+        )
+      }
+    } finally {
+      if (requestRef.current === controller) {
+        setLoading(false)
+        requestRef.current = null
+      }
     }
   }
 
@@ -150,20 +161,37 @@ function MessageScanner() {
         {/* Analyze button */}
         <button
           type="submit"
-          disabled={!message.trim()}
+          disabled={!message.trim() || loading}
           className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-3 font-semibold text-white transition-colors hover:bg-teal-500 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400"
         >
-          <ScanSearch size={20} />
-          Analyze Message
+          {loading ? (
+            <>
+              <LoaderCircle
+                size={20}
+                className="animate-spin"
+              />
+              Analyzing Message...
+            </>
+          ) : (
+            <>
+              <ScanSearch size={20} />
+              Analyze Message
+            </>
+          )}
         </button>
 
-        {notice && (
-          <p
-            role="status"
-            className="mt-4 rounded-lg border border-amber-500/20 bg-amber-500/10 p-3 text-sm text-amber-400"
+        {/* Error message */}
+        {error && (
+          <div
+            role="alert"
+            className="mt-4 flex items-start gap-3 rounded-lg border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-400"
           >
-            {notice}
-          </p>
+            <TriangleAlert
+              size={20}
+              className="shrink-0"
+            />
+            <p>{error}</p>
+          </div>
         )}
       </form>
 
@@ -186,11 +214,31 @@ function MessageScanner() {
         </div>
       </div>
 
-      {/* Investigation results */}
-      <InvestigationResults
-        result={result}
-        isDemo={true}
-      />
+      {/* Loading state */}
+      {loading ? (
+        <section
+          role="status"
+          className="rounded-2xl border border-slate-800 bg-[#111c2d] p-10 text-center"
+        >
+          <LoaderCircle
+            size={44}
+            className="mx-auto mb-4 animate-spin text-teal-400"
+          />
+
+          <h3 className="text-lg font-semibold text-white">
+            Investigation in Progress
+          </h3>
+
+          <p className="mt-2 text-sm text-slate-400">
+            Checking your message for suspicious patterns...
+          </p>
+        </section>
+      ) : (
+        <InvestigationResults
+          result={result}
+          isDemo={false}
+        />
+      )}
 
     </div>
   )
