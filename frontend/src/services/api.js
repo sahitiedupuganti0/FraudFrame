@@ -1,20 +1,15 @@
 
 const API_BASE_URL = '/api'
 
-export async function analyzeMessage(message, signal) {
+async function postAnalysis(endpoint, payload, signal) {
   const response = await fetch(
-    `${API_BASE_URL}/analyze/message`,
+    `${API_BASE_URL}/analyze/${endpoint}`,
     {
       method: 'POST',
-
       headers: {
         'Content-Type': 'application/json',
       },
-
-      body: JSON.stringify({
-        message: message.trim(),
-      }),
-
+      body: JSON.stringify(payload),
       signal,
     }
   )
@@ -34,11 +29,46 @@ export async function analyzeMessage(message, signal) {
     typeof data.analysis.risk_level !== 'string' ||
     !Array.isArray(data.analysis.evidence)
   ) {
-    throw new Error('Invalid response received from the server.')
+    throw new Error(
+      'Invalid response received from the server.'
+    )
   }
 
   return {
     ...data.analysis,
     disclaimer: data.disclaimer,
   }
+}
+
+
+// Message Scanner API
+
+export async function analyzeMessage(message, signal) {
+  return postAnalysis(
+    'message',
+    {
+      message: message.trim(),
+    },
+    signal
+  )
+}
+
+
+// Job Scanner API
+
+export async function analyzeJob(
+  description,
+  company,
+  role,
+  signal
+) {
+  return postAnalysis(
+    'job',
+    {
+      description: description.trim(),
+      company: company.trim(),
+      role: role.trim(),
+    },
+    signal
+  )
 }

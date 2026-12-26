@@ -1,7 +1,10 @@
+
 import { useState } from 'react'
 import { ShieldCheck, Construction } from 'lucide-react'
+
 import Sidebar from './components/Sidebar'
 import MessageScanner from './pages/MessageScanner'
+import JobScanner from './pages/JobScanner'
 
 const pageTitles = {
   dashboard: 'Overview',
@@ -20,14 +23,19 @@ function App() {
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-[#080f1d]">
 
+      {/* Sidebar */}
+
       <Sidebar
         activePage={activePage}
         onNavigate={setActivePage}
       />
 
+      {/* Main workspace */}
+
       <main className="flex-1 min-w-0 p-6 md:p-8">
 
         {/* Header */}
+
         <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-6">
 
           <div>
@@ -41,16 +49,27 @@ function App() {
           </div>
 
           <div className="flex items-center gap-2 rounded-full border border-teal-500/20 bg-teal-500/10 px-4 py-2 text-sm text-teal-400">
+
             <ShieldCheck size={17} />
+
             Development Mode
+
           </div>
 
         </header>
 
         {/* Page content */}
+
         {activePage === 'message' ? (
+
           <MessageScanner />
+
+        ) : activePage === 'job' ? (
+
+          <JobScanner />
+
         ) : (
+
           <section className="mt-8 min-h-[400px] rounded-2xl border border-slate-800 bg-[#111c2d] flex flex-col items-center justify-center p-8 text-center">
 
             <Construction
@@ -67,13 +86,15 @@ function App() {
             </p>
 
             <p className="mt-2 text-sm text-slate-500">
-              ScamShield — Think Before You Trust.
+              ScamShield - Think Before You Trust.
             </p>
 
           </section>
+
         )}
 
       </main>
+
     </div>
   )
 }

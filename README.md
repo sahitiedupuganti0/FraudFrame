@@ -230,3 +230,98 @@ http://127.0.0.1:8000/docs
 
 ScamShield is an educational fraud investigation tool
 and does not guarantee that a message is safe or fraudulent.
+
+
+
+---
+
+## Day 4 - Job and Internship Scam Scanner
+
+### Implemented Features
+
+- Dedicated job and internship investigation workspace.
+- Nine recruitment-specific detection categories.
+- Integration with the general message detection engine.
+- Overlapping category filtering to reduce duplicate scoring.
+- Explainable risk assessment with matched keywords.
+- Optional company name and job role information.
+- Recruitment-specific safety recommendations.
+- Live React and FastAPI integration.
+- Input validation, loading states and error handling.
+- Request cancellation to prevent outdated analysis results.
+- Privacy reminders and employer verification disclaimers.
+
+### Recruitment Warning Signs
+
+| Detection Category | Risk Weight |
+|---|---:|
+| Recruitment fee request | 35 |
+| Suspicious deposit | 25 |
+| Guaranteed employment | 25 |
+| Unusual selection process | 15 |
+| Payment before employment | 35 |
+| Suspicious earnings promise | 25 |
+| Suspicious recruitment tasks | 35 |
+| Recruitment pressure | 15 |
+| Informal recruitment channel | 10 |
+
+Informal recruitment channels are not treated as
+warning signs unless other risk indicators are detected.
+
+### Job Analysis API
+
+Endpoint: `POST /api/analyze/job`
+
+Example request:
+
+```json
+{
+  "description": "Pay Rs.999 registration fee immediately. No interview required.",
+  "company": "Example Technologies",
+  "role": "Software Development Intern"
+}
+```
+
+The API returns:
+
+- Risk score between 0 and 100.
+- Low, Medium or High risk classification.
+- Detected evidence and matched keywords.
+- Safety recommendations.
+- Company and role information.
+- Employer verification status.
+- Assessment disclaimer.
+
+Company and role information is user-provided
+and is not independently verified.
+
+### Testing
+
+| Test Suite | Passed |
+|---|---:|
+| Message Detection Engine | 16/16 |
+| Job Detection Engine | 12/12 |
+| Total Automated Tests | 28/28 |
+| Manual Job API Tests | 3/3 |
+| Manual End-to-End Checks | 6/6 |
+
+Run automated tests:
+
+```bash
+python -m pytest -v
+```
+
+### Current Limitations
+
+- Detection is based on predefined rules and phrases.
+- Risk weights are manually assigned.
+- Unfamiliar scam wording may not be detected.
+- Negation and complex language context are not fully handled.
+- Employer identities are not independently verified.
+- Risk scores are not statistical probabilities of fraud.
+- Automated test results do not represent real-world
+  fraud detection accuracy.
+
+Future development will focus on broader detection
+coverage, evaluation datasets and additional
+investigation tools.
