@@ -526,3 +526,193 @@ Three functional investigation modules:
 - URL and Phishing Scanner
 
 Next milestone: Screenshot Scam Scanner with OCR.
+
+
+
+---
+
+## Day 6 - Screenshot Scam Investigation
+
+### Overview
+
+ScamShield now supports screenshot-based scam investigation
+using browser-based Optical Character Recognition (OCR).
+
+Users can select a screenshot, extract readable text, review
+and correct recognition errors, and submit the reviewed text
+to the existing scam detection API.
+
+### Implemented Features
+
+- Screenshot upload and drag-and-drop support.
+- PNG, JPEG and WebP format validation.
+- File signature validation.
+- Maximum file size of 5 MB.
+- Maximum width and height of 6000 pixels.
+- Maximum image area of 20 million pixels.
+- Local image preview.
+- Image filename, size, dimensions and format display.
+- Browser-based OCR using Tesseract.js 7.0.0.
+- OCR progress and status indicators.
+- OCR cancellation controls.
+- Original OCR confidence display.
+- Editable extracted text.
+- Original text restoration.
+- Clipboard copy functionality.
+- Protection against accidental replacement of edited text.
+- Maximum analysis input of 5000 characters.
+- Live scam risk assessment.
+- Explainable evidence and safety recommendations.
+- Backend error handling and retry support.
+- Previous analysis invalidation when input changes.
+
+### Screenshot Investigation Workflow
+
+```mermaid
+flowchart TD
+    A[Select Screenshot] --> B[Validate Image]
+    B --> C[Local Image Preview]
+    C --> D[Browser OCR]
+    D --> E[Review and Edit Text]
+    E --> F[Message Analysis API]
+    F --> G[Rule-Based Detection Engine]
+    G --> H[Risk Score and Evidence]
+    H --> I[Safety Recommendations]
+```
+
+### Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | React |
+| Styling | Tailwind CSS |
+| OCR engine | Tesseract.js 7.0.0 |
+| Image processing | Browser APIs |
+| Backend | FastAPI |
+| Detection engine | Python rule-based analysis |
+| API communication | Fetch API |
+
+### API Integration
+
+Screenshot Scanner reuses the existing endpoint:
+
+`POST /api/analyze/message`
+
+Example request:
+
+```json
+{
+  "message": "Congratulations! You have been selected for an internship. Pay Rs.999 registration fee immediately."
+}
+```
+
+The reviewed text is submitted to the backend for analysis.
+The screenshot itself is not included in this request.
+
+No separate image-upload API is required.
+
+### Privacy-Conscious Design
+
+- Image preview and OCR processing occur in the browser.
+- The analysis request contains reviewed text.
+- Image files and separate image metadata are not included
+  in the observed analysis payload.
+- Users can remove sensitive information before analysis.
+- Changing the image clears previous investigation results.
+- Browser object URLs are released during cleanup.
+- OCR runtime and language assets may require external
+  network downloads.
+
+The analysis request payload was manually inspected using
+Chrome Developer Tools.
+
+This verification is not a comprehensive privacy or
+security audit.
+
+### Manual Testing
+
+The following workflows were tested during development:
+
+- Screenshot selection and preview.
+- Drag-and-drop image selection.
+- Unsupported file rejection.
+- English text extraction.
+- OCR progress and cancellation controls.
+- Extracted text editing and restoration.
+- Clipboard copying.
+- Empty text validation.
+- Analysis input length validation.
+- Screenshot scam risk assessment.
+- Backend failure handling.
+- Backend restart and analysis recovery.
+- Analysis request payload inspection.
+- Previous scanner regression testing.
+
+A sample internship screenshot produced a risk score of
+85/100 using the existing message detection rules.
+
+Banking, family impersonation, task-based job and legitimate
+internship scenarios were manually exercised using editable
+OCR text. Individual numerical results for those scenarios
+were not separately recorded.
+
+### Quality Verification
+
+| Check | Result |
+|---|---|
+| Backend automated tests | 56 passed |
+| Python dependency check | No broken requirements |
+| Frontend lint | Passed |
+| Production build | Passed |
+| npm audit | 0 reported vulnerabilities |
+| Tesseract.js version | 7.0.0 |
+| Manual regression checks | 4/4 reported passed |
+
+Production build measurements:
+
+- Modules transformed: 2275
+- Build time: 1.20 seconds
+- JavaScript bundle: 299.57 kB
+- Gzipped JavaScript bundle: 91.41 kB
+- CSS bundle: 20.71 kB
+
+These measurements exclude separately loaded OCR assets.
+
+### Development Issue Resolved
+
+Multiple Uvicorn instances and remaining child processes
+kept the backend available during failure testing.
+
+The identified processes were terminated, backend shutdown
+was verified, and the server was restarted without reload
+mode.
+
+Frontend analysis recovery was subsequently confirmed.
+
+### Current Limitations
+
+- OCR currently uses the English language model.
+- Blurry images, handwriting and unusual fonts may reduce
+  recognition quality.
+- OCR confidence is not measured recognition accuracy.
+- Screenshot analysis evaluates text rather than image
+  authenticity or sender identity.
+- Detection uses existing rule-based message analysis.
+- Risk scores are heuristic and are not calibrated
+  probabilities of fraud.
+- Automated OCR and frontend integration tests are pending.
+- Complete network privacy and security audits are pending.
+- OCR cancellation resource cleanup and timeout behavior
+  require further testing.
+- Offline OCR availability is not guaranteed.
+
+ScamShield provides decision-support information and does
+not guarantee that a message or screenshot is genuine or
+fraudulent.
+
+### Day 6 Status
+
+Screenshot investigation implementation, manual testing
+and quality verification completed.
+
+Next milestone: QR Code Scam Investigation.
