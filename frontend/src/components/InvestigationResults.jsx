@@ -1,9 +1,35 @@
-import { ScanSearch, Search, Info } from 'lucide-react'
+
+import { useContext } from 'react'
+
+import {
+  ScanSearch,
+  Search,
+  Info,
+} from 'lucide-react'
+
 import RiskScore from './RiskScore'
 import EvidenceCard from './EvidenceCard'
 import SafetyRecommendation from './SafetyRecommendation'
+import SaveInvestigation from './SaveInvestigation'
 
-function InvestigationResults({ result, isDemo = false }) {
+import ScannerContext from '../services/ScannerContext'
+
+
+const supportedScanners = [
+  'message',
+  'job',
+  'url',
+  'screenshot',
+  'qr',
+]
+
+
+function InvestigationResults({
+  result,
+  isDemo = false,
+}) {
+
+  const scannerType = useContext(ScannerContext)
 
   if (!result) {
     return (
@@ -19,17 +45,27 @@ function InvestigationResults({ result, isDemo = false }) {
         </h3>
 
         <p className="mt-2 text-sm text-slate-400">
-          Submit a message to view investigation results.
+          Complete an analysis to view investigation results.
         </p>
 
       </section>
     )
   }
 
+
+  const canSave =
+    !isDemo &&
+    supportedScanners.includes(scannerType) &&
+    Number.isInteger(result.risk_score) &&
+    result.risk_score >= 0 &&
+    result.risk_score <= 100
+
+
   return (
     <section className="space-y-6">
 
       {/* Results heading */}
+
       <div className="flex items-center gap-3">
 
         <ScanSearch
@@ -43,7 +79,9 @@ function InvestigationResults({ result, isDemo = false }) {
 
       </div>
 
+
       {/* Demo warning */}
+
       {isDemo && (
         <div className="flex items-start gap-3 rounded-xl border border-amber-500/20 bg-amber-500/10 p-4 text-sm text-amber-400">
 
@@ -57,7 +95,9 @@ function InvestigationResults({ result, isDemo = false }) {
         </div>
       )}
 
+
       {/* Risk score and evidence */}
+
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
 
         <RiskScore
@@ -88,6 +128,7 @@ function InvestigationResults({ result, isDemo = false }) {
 
           </div>
 
+
           {result.evidence.length > 0 ? (
 
             result.evidence.map((item, index) => (
@@ -107,8 +148,8 @@ function InvestigationResults({ result, isDemo = false }) {
               </p>
 
               <p className="mt-2 text-xs text-slate-400">
-                This does not guarantee that the message
-                is safe.
+                This does not guarantee that the
+                investigated content is safe.
               </p>
 
             </div>
@@ -119,12 +160,27 @@ function InvestigationResults({ result, isDemo = false }) {
 
       </div>
 
+
       {/* Safety recommendations */}
+
       <SafetyRecommendation
         recommendation={result.recommendation}
       />
 
+
+      {/* Save investigation */}
+
+      {canSave && (
+        <SaveInvestigation
+          key={`${scannerType}-${result.risk_score}`}
+          scannerType={scannerType}
+          riskScore={result.risk_score}
+        />
+      )}
+
+
       {/* Disclaimer */}
+
       {result.disclaimer && (
         <p className="text-center text-xs leading-relaxed text-slate-500">
           {result.disclaimer}

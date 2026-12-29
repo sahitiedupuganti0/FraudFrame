@@ -32,3 +32,6 @@ private_data/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Exclude local documents
+/frontend/src/pages/Documents/

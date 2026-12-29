@@ -888,3 +888,103 @@ ScamShield now provides five functional investigation modules:
 
 The next development milestone introduces investigation
 history, database persistence and analytics.
+
+
+---
+
+## Day 8 - Investigation History and Analytics
+
+ScamShield now supports persistent investigation summaries,
+browser-specific history access, and interactive analytics dashboards.
+
+### New Features
+
+- SQLite-based persistent storage.
+- Explicit Save Investigation controls.
+- History integration across all five scanners.
+- Scanner type and risk level filtering.
+- Server-side pagination.
+- Individual investigation deletion.
+- Bulk deletion with confirmation.
+- Overview dashboard.
+- Analytics dashboard with risk distribution,
+  average risk scores, scanner usage, and recent investigations.
+
+UPI payment inspections remain local and do not receive
+numerical fraud scores or scored history records.
+
+### Privacy and Data Protection
+
+Investigation history stores limited summary information:
+
+- Investigation ID
+- Hashed owner identifier
+- Scanner type
+- Risk score
+- Risk level
+- Empty evidence categories for API-created records
+- Creation timestamp
+
+Original messages, screenshots, QR images, URLs, job descriptions,
+and payment details are excluded from saved investigation summaries.
+
+History access uses a randomly generated browser-specific token.
+The backend uses a hashed identifier to associate records with
+their owner.
+
+Users can delete individual investigations or clear their history.
+
+Browser-specific history access is not a full account authentication
+system. Clearing browser storage may remove access to existing records.
+
+### History and Analytics API
+
+| Method | Endpoint | Purpose |
+|--------|----------|---------|
+| POST | /api/history | Save investigation |
+| GET | /api/history | Retrieve and filter history |
+| DELETE | /api/history/{investigation_id} | Delete one investigation |
+| DELETE | /api/history | Clear an owner's history |
+| GET | /api/analytics | Retrieve investigation statistics |
+
+History and analytics endpoints require the X-History-Token header.
+
+### Automated Testing
+
+| Test Suite | Passed Tests |
+|------------|-------------:|
+| Message detection | 16 |
+| Job detection | 12 |
+| URL detection | 28 |
+| Database and history | 13 |
+| History and analytics API | 12 |
+| Total | 81 |
+
+All 81 automated tests passed during Day 8 development.
+
+Run the complete test suite from the project root:
+
+    python -m pytest -q
+
+Database and API tests use isolated temporary SQLite databases.
+
+### Manual Verification
+
+- Browser session isolation
+- Database persistence after backend restart
+- Backend failure and recovery
+- History pagination and filtering
+- Deletion cancellation and confirmation
+- Frontend regression testing
+
+### Limitations
+
+Risk scores are heuristic indicators of suspicious patterns.
+They are not calibrated probabilities of fraud.
+
+Analytics describe saved investigation summaries, including
+client-submitted scores. They do not represent verified fraud
+statistics or measured detection accuracy.
+
+A labelled evaluation dataset is required to assess real-world
+detection performance.

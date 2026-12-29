@@ -5,13 +5,19 @@ from pydantic import BaseModel, Field, field_validator
 from backend.detector import analyze_message
 from backend.job_detector import analyze_job
 from backend.url_detector import analyze_url
+from backend.history_routes import router as history_router
 
 
 app = FastAPI(
     title="ScamShield API",
     description="Explainable digital fraud risk analysis",
-    version="0.3.0"
+    version="0.4.0"
 )
+
+
+# Register history and analytics endpoints
+
+app.include_router(history_router)
 
 
 # Message Scanner request model
@@ -96,7 +102,7 @@ def home():
 
     return {
         "application": "ScamShield",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "status": "running",
         "message": "Think before you trust."
     }
