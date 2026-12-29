@@ -716,3 +716,175 @@ Screenshot investigation implementation, manual testing
 and quality verification completed.
 
 Next milestone: QR Code Scam Investigation.
+
+
+
+---
+
+## Day 7 — QR Code Security Scanner
+
+### Overview
+
+ScamShield now supports QR code decoding, payload classification
+and explainable security investigations.
+
+The QR Scanner helps users inspect hidden QR content before
+opening unfamiliar links or approving payment requests.
+
+### Implemented Features
+
+- Browser-based QR decoding using jsQR.
+- PNG, JPEG and WebP image support.
+- Drag-and-drop image upload and preview.
+- Maximum image size of 5 MiB.
+- Image signature and dimension validation.
+- Local QR payload extraction.
+- URL, UPI and plain-text classification.
+- Unsupported and malformed payload detection.
+- Consent-based backend investigation.
+- Local UPI payment parameter inspection.
+- Duplicate payment field warnings.
+- Missing recipient warnings.
+- Request cancellation and stale-result protection.
+- Explainable risk scores for URL and text investigations.
+- Safety recommendations and verification disclaimers.
+
+### QR Investigation Architecture
+
+```mermaid
+flowchart TD
+    A[Upload QR Image] --> B[Validate Image]
+    B --> C[Local QR Decoding]
+    C --> D[Payload Classification]
+    D --> E[Website URL]
+    D --> F[Plain Text]
+    D --> G[UPI Payment]
+    D --> H[Unsupported Content]
+    E --> I[User Consent]
+    F --> I
+    I --> J[FastAPI Backend]
+    J --> K[Explainable Risk Report]
+    G --> L[Local Payment Inspection]
+    L --> M[Payment Safety Report]
+    H --> N[Unsupported Content Warning]
+```
+
+### Supported QR Content
+
+| Content Type | Processing Method |
+|---|---|
+| HTTP and HTTPS URLs | Structural URL detection |
+| Plain text | General message detection |
+| UPI payment requests | Local payment parameter inspection |
+| Wi-Fi configurations | Unsupported content warning |
+| Telephone and other URI schemes | Unsupported content warning |
+| Malformed URLs | Unsupported content warning |
+
+### Privacy and Safety
+
+QR image validation, decoding and classification take place
+locally in the browser.
+
+Only decoded URL or message content is submitted to the
+analysis backend after explicit user confirmation.
+
+UPI payment inspection remains local.
+
+ScamShield does not automatically open decoded links,
+launch payment applications or initiate transactions.
+
+Sample browser network inspections confirmed that URL and
+message requests contained their respective text payloads.
+No image upload was observed in these requests.
+
+No backend request was observed during the tested local
+UPI investigation.
+
+These observations are sample-based and do not constitute
+a comprehensive privacy or security audit.
+
+### Technology Stack Additions
+
+| Technology | Version | Purpose |
+|---|---|---|
+| jsQR | 1.4.0 | Browser-based QR decoding |
+| Canvas API | Browser native | Image pixel processing |
+| URL API | Browser native | Payload parsing |
+| AbortController | Browser native | Request cancellation |
+
+### Testing and Verification
+
+#### Classification Edge Cases
+
+| Test Case | Result |
+|---|---|
+| Wi-Fi configuration | Passed |
+| Telephone URI | Passed |
+| Malformed HTTPS URL | Passed |
+| Missing UPI recipient | Passed |
+| Duplicate UPI amount fields | Passed |
+
+All five predefined classification cases passed through
+direct Node.js execution.
+
+#### Manual Integration Testing
+
+- QR image upload and decoding: Passed.
+- URL investigation: Passed.
+- Plain-text investigation: Passed.
+- Local UPI investigation: Passed.
+- Sample network privacy inspection: Passed.
+- Backend failure handling: Passed.
+- Backend recovery: Passed.
+- Cross-scanner regression checks: 7/7 passed.
+
+#### Quality Verification
+
+| Check | Result |
+|---|---|
+| Automated backend tests | 56 passed |
+| Backend test execution | 0.52 seconds |
+| Python dependency check | Passed |
+| Frontend ESLint | Passed |
+| Production build | Passed |
+| Production build time | 1.66 seconds |
+| npm audit | 0 reported vulnerabilities |
+| JavaScript bundle | 458.89 kB |
+| Gzipped JavaScript bundle | 145.69 kB |
+
+### Known Limitations
+
+- QR decoding currently supports one QR code per image.
+- Camera-based scanning is not implemented.
+- Large images are resized before decoding, which may
+  affect detection of small or low-quality QR codes.
+- UPI recipient identity is not independently verified.
+- Payment parameter inspection does not establish
+  recipient trustworthiness.
+- URL analysis does not independently verify website
+  ownership, reputation or legitimacy.
+- Risk scores are heuristic warning indicators, not
+  calibrated fraud probabilities.
+- In-flight request cancellation and stale-result
+  protection require further controlled testing.
+- Cancelling a browser request does not guarantee that
+  backend processing has stopped.
+- Browser-level testing of the exact malformed QR
+  samples remains pending.
+- Automated frontend and QR image decoding tests
+  remain pending.
+- Bundle optimization and comprehensive security
+  auditing remain future improvements.
+
+### Day 7 Outcome
+
+ScamShield now provides five functional investigation modules:
+
+1. Message Scanner
+2. Job and Internship Scanner
+3. URL Scanner
+4. Screenshot OCR Scanner
+5. QR Code Scanner
+
+The next development milestone introduces investigation
+history, database persistence and analytics.

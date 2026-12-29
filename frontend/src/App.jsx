@@ -7,6 +7,7 @@ import MessageScanner from './pages/MessageScanner'
 import JobScanner from './pages/JobScanner'
 import URLScanner from './pages/URLScanner'
 import ScreenshotScanner from './pages/ScreenshotScanner'
+import QRScanner from './pages/QRScanner'
 
 const pageTitles = {
   dashboard: 'Overview',
@@ -38,8 +39,6 @@ function App() {
 
       <main className="flex-1 min-w-0 p-6 md:p-8">
 
-        {/* Page header */}
-
         <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-6">
 
           <div>
@@ -64,33 +63,27 @@ function App() {
 
         </header>
 
-        {/* Message Scanner */}
-
         {activePage === 'message' ? (
 
           <MessageScanner />
 
         ) : activePage === 'job' ? (
 
-          /* Job Scanner */
-
           <JobScanner />
 
         ) : activePage === 'url' ? (
-
-          /* URL Scanner */
 
           <URLScanner />
 
         ) : activePage === 'screenshot' ? (
 
-          /* Screenshot Scanner */
-
           <ScreenshotScanner />
 
-        ) : (
+        ) : activePage === 'qr' ? (
 
-          /* Upcoming investigation modules */
+          <QRScanner />
+
+        ) : (
 
           <section className="mt-8 min-h-[400px] rounded-2xl border border-slate-800 bg-[#111c2d] flex flex-col items-center justify-center p-8 text-center">
 
@@ -120,7 +113,6 @@ function App() {
     </div>
 
   )
-
 }
 
 export default App
