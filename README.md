@@ -988,3 +988,87 @@ statistics or measured detection accuracy.
 
 A labelled evaluation dataset is required to assess real-world
 detection performance.
+
+---
+
+## Day 9 - Contextual Detection and Evaluation
+
+The message detection engine was enhanced with contextual
+rules for family impersonation, delivery scams, UPI refund
+fraud, advance-fee loans, remote access requests, unrealistic
+investment promises and selected Hinglish phrases.
+
+The engine also recognizes certain preventive safety warnings
+and routine payment contexts to reduce false positives.
+
+### Evaluation Methodology
+
+Two separate synthetic datasets were created:
+
+- Development benchmark: 30 messages (15 scam, 15 legitimate).
+- Fresh evaluation: 30 messages (15 scam, 15 legitimate).
+
+The development benchmark guided rule improvements.
+The fresh evaluation was run after the upgraded rules were fixed.
+
+At threshold 30, medium-risk and high-risk messages are flagged.
+
+### Development Benchmark Results
+
+| Metric | Original | Upgraded |
+|--------|---------:|---------:|
+| Accuracy | 66.67% | 100% |
+| Precision | 72.73% | 100% |
+| Recall | 53.33% | 100% |
+| F1 Score | 61.54% | 100% |
+
+### Fresh Evaluation Results
+
+| Metric | Original | Upgraded |
+|--------|---------:|---------:|
+| Accuracy | 43.33% | 83.33% |
+| Precision | 33.33% | 91.67% |
+| Recall | 13.33% | 73.33% |
+| F1 Score | 19.05% | 81.48% |
+| False Positives | 4 | 1 |
+| False Negatives | 13 | 4 |
+
+Accuracy improved by 40 percentage points on the same fresh
+synthetic evaluation dataset.
+
+### Evaluation Limitations
+
+These results are based on small, manually constructed synthetic
+datasets. They do not establish real-world detection accuracy.
+
+The fresh evaluation revealed remaining gaps in KYC impersonation,
+recruitment fraud, marketplace scams and task-based fraud.
+
+At threshold 70, only 1 of the 15 fresh scam scenarios was flagged.
+Low risk scores must never be interpreted as proof of safety.
+
+The detector remains rule-based. Hinglish and other language
+coverage are limited.
+
+### Reproducing Results
+
+From the project root:
+
+    python -m evaluation.message_benchmark
+    python -m evaluation.fresh_benchmark
+    python -m pytest -q
+
+Original detector reference: Git commit 696d2d9.
+
+### Quality Improvements
+
+- 17 additional contextual detection tests.
+- 98 automated tests passed in total.
+- Custom ScamShield favicon and browser title.
+- Responsive, collapsible navigation.
+- Improved keyboard focus indicators.
+- Successful frontend lint and production build.
+- SQLite auxiliary files excluded from version control.
+
+Public deployment requires separate verification of hosting
+security, HTTPS, data persistence and abuse protection.

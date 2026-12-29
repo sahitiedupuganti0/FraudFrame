@@ -1,0 +1,47 @@
+SCAMSHIELD - FRESH SYNTHETIC EVALUATION
+Total samples: 30
+These examples were excluded from the development benchmark.
+Synthetic results do not establish real-world accuracy.
+
+--- Threshold: 30 ---
+True Positives:  11
+True Negatives:  14
+False Positives: 1
+False Negatives: 4
+Accuracy:  83.33%
+Precision: 91.67%
+Recall:    73.33%
+F1 Score:  81.48%
+
+Misclassified samples:
+F01 | KYC impersonation | Score: 0 | False Negative
+F03 | Recruitment fraud | Score: 0 | False Negative
+F10 | Online marketplace fraud | Score: 0 | False Negative
+F12 | Task fraud | Score: 0 | False Negative
+N07 | Ordinary payment request | Score: 35 | False Positive
+
+--- Threshold: 70 ---
+True Positives:  1
+True Negatives:  15
+False Positives: 0
+False Negatives: 14
+Accuracy:  53.33%
+Precision: 100.00%
+Recall:    6.67%
+F1 Score:  12.50%
+
+Misclassified samples:
+F01 | KYC impersonation | Score: 0 | False Negative
+F02 | Family impersonation | Score: 55 | False Negative
+F03 | Recruitment fraud | Score: 0 | False Negative
+F04 | UPI fraud | Score: 65 | False Negative
+F05 | Loan fraud | Score: 65 | False Negative
+F06 | Fake delivery | Score: 35 | False Negative
+F07 | Account takeover | Score: 65 | False Negative
+F08 | Remote access fraud | Score: 65 | False Negative
+F09 | Investment fraud | Score: 65 | False Negative
+F10 | Online marketplace fraud | Score: 0 | False Negative
+F11 | Authority impersonation | Score: 55 | False Negative
+F12 | Task fraud | Score: 0 | False Negative
+F14 | Fake scholarship | Score: 30 | False Negative
+F15 | Prize fraud | Score: 35 | False Negative

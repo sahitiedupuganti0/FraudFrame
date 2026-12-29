@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import {
   ShieldCheck,
   LayoutDashboard,
@@ -9,6 +10,8 @@ import {
   History,
   BarChart3,
   LockKeyhole,
+  Menu,
+  X,
 } from 'lucide-react'
 
 const navigation = [
@@ -23,17 +26,23 @@ const navigation = [
 ]
 
 function Sidebar({ activePage, onNavigate }) {
-  return (
-    <aside className="w-full md:w-64 md:min-h-screen shrink-0 border-r border-slate-800 bg-[#0b1424] flex flex-col">
+  const [menuOpen, setMenuOpen] = useState(false)
 
-      {/* Brand */}
-      <div className="p-6 border-b border-slate-800">
-        <div className="flex items-center gap-3">
-          <div className="rounded-xl bg-teal-500/10 p-3">
-            <ShieldCheck size={28} className="text-teal-400" />
+  function navigateTo(page) {
+    onNavigate(page)
+    setMenuOpen(false)
+  }
+
+  return (
+    <aside className="w-full shrink-0 border-b border-slate-800 bg-[#0b1424] lg:flex lg:min-h-screen lg:w-64 lg:flex-col lg:border-b-0 lg:border-r">
+
+      <div className="flex items-center justify-between gap-3 border-b border-slate-800 p-4 lg:p-6">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="shrink-0 rounded-xl bg-teal-500/10 p-3">
+            <ShieldCheck size={28} className="text-teal-400" aria-hidden="true" />
           </div>
 
-          <div>
+          <div className="min-w-0">
             <h1 className="text-xl font-bold text-white">
               Scam<span className="text-teal-400">Shield</span>
             </h1>
@@ -42,39 +51,52 @@ function Sidebar({ activePage, onNavigate }) {
             </p>
           </div>
         </div>
+
+        <button
+          type="button"
+          aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+          aria-expanded={menuOpen}
+          aria-controls="workspace-navigation"
+          onClick={() => setMenuOpen(open => !open)}
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white lg:hidden"
+        >
+          {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+        </button>
       </div>
 
-      {/* Navigation */}
-      <nav aria-label="Main navigation" className="flex-1 p-4">
-        <p className="px-3 mb-4 text-xs font-semibold tracking-widest text-slate-500">
+      <nav
+        id="workspace-navigation"
+        aria-label="Main navigation"
+        className={`${menuOpen ? 'block' : 'hidden'} p-3 lg:block lg:flex-1 lg:p-4`}
+      >
+        <p className="mb-3 px-3 text-xs font-semibold tracking-widest text-slate-500 lg:mb-4">
           WORKSPACE
         </p>
 
-        <div className="space-y-2">
+        <div className="grid grid-cols-1 gap-2 min-[480px]:grid-cols-2 lg:grid-cols-1">
           {navigation.map(({ id, label, icon: Icon }) => (
             <button
               key={id}
               type="button"
-              onClick={() => onNavigate(id)}
+              onClick={() => navigateTo(id)}
               aria-current={activePage === id ? 'page' : undefined}
-              className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm text-left transition-colors ${
+              className={`flex min-h-11 w-full items-center gap-3 rounded-lg border px-4 py-3 text-left text-sm transition-colors ${
                 activePage === id
-                  ? 'bg-teal-500/10 text-teal-400 border border-teal-500/20'
-                  : 'text-slate-400 hover:bg-slate-800 hover:text-white border border-transparent'
+                  ? 'border-teal-500/20 bg-teal-500/10 text-teal-400'
+                  : 'border-transparent text-slate-400 hover:bg-slate-800 hover:text-white'
               }`}
             >
-              <Icon size={19} />
+              <Icon size={19} className="shrink-0" aria-hidden="true" />
               <span>{label}</span>
             </button>
           ))}
         </div>
       </nav>
 
-      {/* Footer */}
-      <div className="p-4 border-t border-slate-800">
+      <div className="hidden border-t border-slate-800 p-4 lg:block">
         <div className="rounded-xl bg-slate-800/50 p-4">
           <div className="flex items-center gap-2 text-teal-400">
-            <LockKeyhole size={16} />
+            <LockKeyhole size={16} aria-hidden="true" />
             <span className="text-sm font-medium">
               Privacy First
             </span>
@@ -85,12 +107,7 @@ function Sidebar({ activePage, onNavigate }) {
             personal information.
           </p>
         </div>
-
-        <p className="mt-4 text-center text-xs text-slate-500">
-          ScamShield v0.1.0
-        </p>
       </div>
-
     </aside>
   )
 }

@@ -1,0 +1,51 @@
+SCAMSHIELD - DEVELOPMENT BENCHMARK
+Total samples: 30
+Synthetic dataset - 15 scam and 15 legitimate scenarios
+Results do not establish real-world detection accuracy.
+
+--- Threshold: 30 ---
+True Positives:  8
+True Negatives:  12
+False Positives: 3
+False Negatives: 7
+Accuracy:  66.67%
+Precision: 72.73%
+Recall:    53.33%
+F1 Score:  61.54%
+
+Misclassified samples:
+S04 | Family impersonation | Score: 0 | False Negative
+S05 | Delivery impersonation | Score: 0 | False Negative
+S07 | Investment fraud | Score: 25 | False Negative
+S11 | UPI fraud | Score: 0 | False Negative
+S12 | Fake loan | Score: 0 | False Negative
+S13 | Remote access fraud | Score: 0 | False Negative
+S14 | Hinglish impersonation | Score: 0 | False Negative
+L03 | Bill reminder | Score: 35 | False Positive
+L06 | Security awareness | Score: 45 | False Positive
+L14 | Fraud awareness | Score: 65 | False Positive
+
+--- Threshold: 70 ---
+True Positives:  2
+True Negatives:  15
+False Positives: 0
+False Negatives: 13
+Accuracy:  56.67%
+Precision: 100.00%
+Recall:    13.33%
+F1 Score:  23.53%
+
+Misclassified samples:
+S03 | Task-based job | Score: 30 | False Negative
+S04 | Family impersonation | Score: 0 | False Negative
+S05 | Delivery impersonation | Score: 0 | False Negative
+S06 | Fake reward | Score: 60 | False Negative
+S07 | Investment fraud | Score: 25 | False Negative
+S08 | Fake recruitment | Score: 30 | False Negative
+S09 | Electricity impersonation | Score: 35 | False Negative
+S10 | Digital arrest | Score: 65 | False Negative
+S11 | UPI fraud | Score: 0 | False Negative
+S12 | Fake loan | Score: 0 | False Negative
+S13 | Remote access fraud | Score: 0 | False Negative
+S14 | Hinglish impersonation | Score: 0 | False Negative
+S15 | Fake scholarship | Score: 30 | False Negative

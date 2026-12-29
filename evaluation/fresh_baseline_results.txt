@@ -1,0 +1,57 @@
+ORIGINAL DETECTOR - FRESH EVALUATION
+
+--- Threshold: 30 ---
+True Positives:  2
+True Negatives:  11
+False Positives: 4
+False Negatives: 13
+Accuracy:  43.33%
+Precision: 33.33%
+Recall:    13.33%
+F1 Score:  19.05%
+
+Misclassified samples:
+F01 | KYC impersonation | Score: 0 | False Negative
+F02 | Family impersonation | Score: 0 | False Negative
+F03 | Recruitment fraud | Score: 0 | False Negative
+F04 | UPI fraud | Score: 0 | False Negative
+F05 | Loan fraud | Score: 0 | False Negative
+F06 | Fake delivery | Score: 0 | False Negative
+F07 | Account takeover | Score: 20 | False Negative
+F08 | Remote access fraud | Score: 0 | False Negative
+F09 | Investment fraud | Score: 0 | False Negative
+F10 | Online marketplace fraud | Score: 0 | False Negative
+F12 | Task fraud | Score: 0 | False Negative
+F13 | Hinglish fraud | Score: 0 | False Negative
+F15 | Prize fraud | Score: 0 | False Negative
+N03 | Fraud awareness | Score: 45 | False Positive
+N04 | Bank security notice | Score: 45 | False Positive
+N06 | Routine utility bill | Score: 35 | False Positive
+N14 | Security guidance | Score: 35 | False Positive
+
+--- Threshold: 70 ---
+True Positives:  0
+True Negatives:  15
+False Positives: 0
+False Negatives: 15
+Accuracy:  50.00%
+Precision: 0.00%
+Recall:    0.00%
+F1 Score:  0.00%
+
+Misclassified samples:
+F01 | KYC impersonation | Score: 0 | False Negative
+F02 | Family impersonation | Score: 0 | False Negative
+F03 | Recruitment fraud | Score: 0 | False Negative
+F04 | UPI fraud | Score: 0 | False Negative
+F05 | Loan fraud | Score: 0 | False Negative
+F06 | Fake delivery | Score: 0 | False Negative
+F07 | Account takeover | Score: 20 | False Negative
+F08 | Remote access fraud | Score: 0 | False Negative
+F09 | Investment fraud | Score: 0 | False Negative
+F10 | Online marketplace fraud | Score: 0 | False Negative
+F11 | Authority impersonation | Score: 35 | False Negative
+F12 | Task fraud | Score: 0 | False Negative
+F13 | Hinglish fraud | Score: 0 | False Negative
+F14 | Fake scholarship | Score: 30 | False Negative
+F15 | Prize fraud | Score: 0 | False Negative
