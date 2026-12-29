@@ -1,4 +1,4 @@
-"""Day 8 regression tests for ScamShield history and analytics.
+"""Day 8 regression tests for FraudFrame history and analytics.
 
 Run from the project root with python -m pytest tests/test_history.py -v.
 Every test gets a separate temporary SQLite file. No live server is needed.

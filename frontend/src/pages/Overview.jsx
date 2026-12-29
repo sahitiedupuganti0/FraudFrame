@@ -116,7 +116,7 @@ function Overview({ onNavigate }) {
 
           <p className="mt-5 max-w-2xl text-sm leading-relaxed text-slate-300 md:text-base">
 
-            ScamShield helps students, job seekers and
+            FraudFrame helps students, job seekers and
             everyday users investigate suspicious digital
             content, understand fraud warning signs and
             make safer decisions.
@@ -249,7 +249,7 @@ function Overview({ onNavigate }) {
       <section className="rounded-2xl border border-slate-800 bg-[#111c2d] p-6">
 
         <h2 className="text-xl font-semibold text-white">
-          How ScamShield Works
+          How FraudFrame Works
         </h2>
 
         <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
@@ -345,7 +345,7 @@ function Overview({ onNavigate }) {
 
             <p className="mt-2 text-sm leading-relaxed text-slate-400">
 
-              ScamShield uses heuristic detection rules.
+              FraudFrame uses heuristic detection rules.
               Results are warning indicators, not proof
               that content is fraudulent or legitimate.
 
@@ -381,7 +381,7 @@ function Overview({ onNavigate }) {
 
       <footer className="border-t border-slate-800 py-5 text-center text-xs text-slate-500">
 
-        ScamShield — Think Before You Trust.
+        FraudFrame — Think Before You Trust.
 
       </footer>
 

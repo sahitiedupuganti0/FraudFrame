@@ -124,7 +124,7 @@ function JobScanner() {
 
         setError(
           err instanceof TypeError
-            ? 'Unable to connect to the ScamShield server. Please check whether the backend is running.'
+            ? 'Unable to connect to the FraudFrame server. Please check whether the backend is running.'
             : err.message
         )
       }

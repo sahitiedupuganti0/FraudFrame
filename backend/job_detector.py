@@ -1,5 +1,5 @@
 
-# ScamShield - Job and Internship Detection Engine
+# FraudFrame - Job and Internship Detection Engine
 # Version 0.1
 
 import re

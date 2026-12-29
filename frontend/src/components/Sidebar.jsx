@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import {
-  ShieldCheck,
   LayoutDashboard,
   MessageSquare,
   Briefcase,
@@ -39,12 +38,26 @@ function Sidebar({ activePage, onNavigate }) {
       <div className="flex items-center justify-between gap-3 border-b border-slate-800 p-4 lg:p-6">
         <div className="flex min-w-0 items-center gap-3">
           <div className="shrink-0 rounded-xl bg-teal-500/10 p-3">
-            <ShieldCheck size={28} className="text-teal-400" aria-hidden="true" />
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 48 48"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="text-teal-400"
+              aria-hidden="true"
+            >
+              <path d="M6 16V6h10 M32 6h10v10 M42 32v10H32 M16 42H6V32" />
+              <path d="m14 23 7 7 14-14" />
+            </svg>
           </div>
 
           <div className="min-w-0">
             <h1 className="text-xl font-bold text-white">
-              Scam<span className="text-teal-400">Shield</span>
+              Fraud<span className="text-teal-400">Frame</span>
             </h1>
             <p className="text-xs text-slate-400">
               Think Before You Trust.

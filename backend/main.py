@@ -9,7 +9,7 @@ from backend.history_routes import router as history_router
 
 
 app = FastAPI(
-    title="ScamShield API",
+    title="FraudFrame API",
     description="Explainable digital fraud risk analysis",
     version="0.4.0"
 )
@@ -101,7 +101,7 @@ class URLRequest(BaseModel):
 def home():
 
     return {
-        "application": "ScamShield",
+        "application": "FraudFrame",
         "version": "0.4.0",
         "status": "running",
         "message": "Think before you trust."

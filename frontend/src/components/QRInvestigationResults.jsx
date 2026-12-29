@@ -72,7 +72,7 @@ function QRInvestigationResults({ result }) {
             value={
               isUPI
                 ? 'Local browser'
-                : 'ScamShield backend'
+                : 'FraudFrame backend'
             }
           />
 
@@ -205,7 +205,7 @@ function QRInvestigationResults({ result }) {
             </div>
 
             <p className="mt-3 text-sm leading-relaxed text-slate-300">
-              ScamShield cannot verify the recipient's
+              FraudFrame cannot verify the recipient's
               identity, bank account ownership or
               transaction legitimacy.
             </p>

@@ -154,7 +154,7 @@ def evaluate(threshold):
 
 
 if __name__ == "__main__":
-    print("SCAMSHIELD - DEVELOPMENT BENCHMARK")
+    print("FRAUDFRAME - DEVELOPMENT BENCHMARK")
     print(f"Total samples: {len(SAMPLES)}")
     print("Synthetic dataset - 15 scam and 15 legitimate scenarios")
     print("Results do not establish real-world detection accuracy.")

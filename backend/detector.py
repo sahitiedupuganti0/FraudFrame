@@ -1,4 +1,4 @@
-# ScamShield - Explainable rule-based scam detection engine
+# FraudFrame - Explainable rule-based scam detection engine
 # Version 0.3
 # Risk scores are heuristic warning indicators, not probabilities of fraud.
 
@@ -356,7 +356,7 @@ if __name__ == "__main__":
     else:
         result = analyze_message(message)
 
-        print("\n--- ScamShield Investigation ---")
+        print("\n--- FraudFrame Investigation ---")
         print("Risk Score:", result["risk_score"], "/ 100")
         print("Risk Level:", result["risk_level"])
 

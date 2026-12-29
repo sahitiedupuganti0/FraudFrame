@@ -99,7 +99,7 @@ SAMPLES = [
 
 
 if __name__ == "__main__":
-    print("SCAMSHIELD - FRESH SYNTHETIC EVALUATION")
+    print("FRAUDFRAME - FRESH SYNTHETIC EVALUATION")
     print(f"Total samples: {len(SAMPLES)}")
     print("These examples were excluded from the development benchmark.")
     print("Synthetic results do not establish real-world accuracy.")
