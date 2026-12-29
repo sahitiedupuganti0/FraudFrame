@@ -288,7 +288,7 @@ function URLScanner() {
 
         setError(
           err instanceof TypeError
-            ? 'Unable to connect to the ScamShield server. Please check whether the backend is running.'
+            ? 'Unable to connect to the FraudFrame server. Please check whether the backend is running.'
             : err.message
         )
 
@@ -475,7 +475,7 @@ function URLScanner() {
 
             <p className="mt-1 text-xs leading-relaxed text-slate-400">
 
-              ScamShield analyzes URL structure without
+              FraudFrame analyzes URL structure without
               automatically opening the submitted website.
 
               Remove passwords, authentication tokens and

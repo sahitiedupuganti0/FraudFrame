@@ -572,7 +572,7 @@ function ScreenshotScanner() {
       ) {
         setAnalysisError(
           err instanceof TypeError
-            ? 'Unable to connect to the ScamShield backend. Make sure the backend server is running.'
+            ? 'Unable to connect to the FraudFrame backend. Make sure the backend server is running.'
             : err instanceof Error
               ? err.message
               : 'Analysis failed. Please try again.'
@@ -872,7 +872,7 @@ function ScreenshotScanner() {
             <p className="mt-1 text-xs leading-relaxed text-slate-400">
               Image preview and OCR processing take place
               in your browser. Screenshots are not uploaded
-              to the ScamShield backend.
+              to the FraudFrame backend.
             </p>
 
             <p className="mt-2 text-xs leading-relaxed text-slate-400">

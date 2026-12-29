@@ -620,7 +620,7 @@ function QRScanner() {
               </p>
 
               <p>
-                ScamShield does not automatically open
+                FraudFrame does not automatically open
                 links, launch payment applications or
                 initiate transactions.
               </p>
@@ -824,7 +824,7 @@ function QRScanner() {
               <span className="text-xs leading-relaxed text-slate-300">
                 I have reviewed the decoded content
                 and agree to submit it to the
-                ScamShield backend for analysis.
+                FraudFrame backend for analysis.
                 It contains no unnecessary confidential
                 information.
               </span>
